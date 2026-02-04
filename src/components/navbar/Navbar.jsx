@@ -1,33 +1,49 @@
 import './Navbar.css'
 import { NavLink } from 'react-router-dom'
 
+const navLinks = [
+  { label: 'Home', to: '/' },
+  { label: 'About', to: '/about' },
+  { label: 'Write', to: '/write' },
+  { label: 'Login', to: '/login' }
+]
+
 export default function Navbar() {
   return (
-    <div>
-          <div className="topbar">
-              <div className="social col-3">
-          
-              <i className="socialicon fa-brands fa-instagram" aria-hidden="true"></i>
-              
-              <i className=" socialicon fa-brands fa-twitter" aria-hidden="true"></i>
-              <i className="socialicon  fa-brands fa-linkedin" aria-hidden="true"></i>
-              <i className="socialicon fa-brands fa-facebook"></i>
-              </div>
-          <div className="header col-6">
-              <ul className='list'>
-                  <NavLink to ='/' className='listitem'>HOME</NavLink>
-                  <NavLink to ='/about' className='listitem'>ABOUT</NavLink>
-                  <NavLink to ='/write' className='listitem'>WRITE</NavLink>
-                  <NavLink to ='/login' className='listitem'>LOGIN</NavLink>
-              </ul>
-              </div>
-              <div className="setting d-flex col-3">
-          <NavLink to='/setting'>
-  <img className=" profile" src="https://th.bing.com/th/id/OIP.msxwKbVxeVR1kjkv_9Gg1wHaH_?w=189&h=204&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="..." />
-               </NavLink>  
-            <i className=" search fa fa-search" aria-hidden="true"></i>
-              </div>
-          </div>
-    </div>
+    <header className="topbar">
+      <div className="topbar__brand">
+        <div className="topbar__logo">NovaBlog</div>
+        <span className="topbar__tagline">AI-powered storytelling hub</span>
+      </div>
+      <nav className="topbar__nav">
+        {navLinks.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            className={({ isActive }) =>
+              `topbar__link${isActive ? ' topbar__link--active' : ''}`
+            }
+          >
+            {item.label}
+          </NavLink>
+        ))}
+      </nav>
+      <div className="topbar__actions">
+        <div className="topbar__social">
+          <i className="socialicon fa-brands fa-instagram" aria-hidden="true"></i>
+          <i className="socialicon fa-brands fa-twitter" aria-hidden="true"></i>
+          <i className="socialicon fa-brands fa-linkedin" aria-hidden="true"></i>
+          <i className="socialicon fa-brands fa-facebook" aria-hidden="true"></i>
+        </div>
+        <NavLink to="/setting" className="topbar__profile">
+          <img
+            className="profile"
+            src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=200&q=80"
+            alt="Profile"
+          />
+        </NavLink>
+        <button className="topbar__cta">Launch Studio</button>
+      </div>
+    </header>
   )
 }
