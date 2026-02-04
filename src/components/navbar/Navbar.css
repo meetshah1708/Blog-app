@@ -1,52 +1,117 @@
 .topbar {
-  width: 100%;
-  background-color: aqua;
-  height: 100px;
-  display: flex;
   position: sticky;
-}
-.social {
-  margin-top: 30px;
-  font-size: 30px;
-  margin-left: 10px;
-
-}
-.socialicon {
-  padding: 10px;
-  cursor: pointer;
-}
-.header {
-  margin-top: 30px;
+  top: 0;
+  z-index: 50;
   display: flex;
-  
-}
-.list {
-  display: flex;
-  flex-direction: row;
-  list-style: none;
-  padding-left: 3px;
-  font-size: 19px;
-  color: grey;
-  margin-top: 10px;
-  
-}
-.listitem {
-  padding-left: 20px;
   align-items: center;
-  justify-content: center;
-  cursor: pointer;
+  justify-content: space-between;
+  padding: 20px 5vw;
+  background: rgba(7, 9, 20, 0.85);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
-.search {
-  margin-top: 40px;
-  padding-left: 20px;
-  font-weight: bold;
-  font-size: 30px;
-  cursor: pointer;
+
+.topbar__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
+
+.topbar__logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+}
+
+.topbar__tagline {
+  font-size: 0.75rem;
+  color: #9aa6c2;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.topbar__nav {
+  display: flex;
+  gap: 20px;
+}
+
+.topbar__link {
+  color: #d4d8e5;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.topbar__link--active,
+.topbar__link:hover {
+  color: #9df4ff;
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.topbar__social {
+  display: flex;
+  gap: 12px;
+  color: #d4d8e5;
+}
+
+.socialicon {
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: color 0.2s ease;
+}
+
+.socialicon:hover {
+  color: #ffbcd5;
+}
+
 .profile {
-  border-radius: 50px;
-  width: 70px;
-  height: 70px;
-  margin-top: 20px;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border: 2px solid rgba(157, 244, 255, 0.5);
+}
+
+.topbar__cta {
+  background: linear-gradient(120deg, #4f8cff, #9df4ff);
+  color: #0b1020;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-weight: 600;
   cursor: pointer;
+  box-shadow: 0 12px 26px rgba(79, 140, 255, 0.35);
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .topbar__actions {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar__nav {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .topbar__cta {
+    width: 100%;
+    text-align: center;
+  }
 }

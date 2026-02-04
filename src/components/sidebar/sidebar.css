@@ -1,31 +1,59 @@
 .sidebar {
-  float: right;
-  width:23vw;
   display: flex;
-  height: fit-content;
-  padding-bottom: 30px;
   flex-direction: column;
-  background-color: rgb(247, 235, 213);
-  border-radius: 30px;
-  align-items: center;
-  
-  
+  gap: 24px;
 }
+
+.sidebar__card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  padding: 24px;
+  color: #d8dce7;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+.sidebar__intro img {
+  width: 100%;
+  border-radius: 18px;
+  margin: 16px 0;
+  object-fit: cover;
+}
+
 .sidebartitle {
-  font-size: larger;
+  font-size: 1.1rem;
   font-weight: 600;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  border-bottom: 1px solid #a7a4a4;
-  border-top: solid 1px #a7a4a4;
-  color: #222222;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #9df4ff;
+  margin-bottom: 16px;
 }
-.sidebarItem {
-  align-items: center;
+
+.sidebar__list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.sidebar__list span {
+  display: block;
+  font-weight: 600;
+  color: #f5f6ff;
+  margin-bottom: 4px;
+}
+
+.sidebar__list small {
+  color: #b7bdd0;
+  line-height: 1.5;
+}
+
+.sidebar__social {
   display: flex;
-  flex-direction: column;
+  gap: 12px;
+  color: #d4d8e5;
 }
-.sidebar > img{
-    margin-top: 15px;
-    width: 250px;
-    height: 250px;
+
+.sidebar__social .socialicon {
+  font-size: 1.2rem;
 }
